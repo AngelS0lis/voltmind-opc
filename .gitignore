@@ -1,0 +1,8 @@
+# Credenciales privadas (NO subir a GitHub ni a la plataforma)
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/

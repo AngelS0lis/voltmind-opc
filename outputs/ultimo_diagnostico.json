@@ -1,0 +1,103 @@
+{
+  "empresa": "VoltMind OPC",
+  "vertical": "Infraestructura IA (GPUs / MLOps)",
+  "lectura_en_vivo": {
+    "Timestamp": "2026-12-10 23:05:00",
+    "Cliente": "VisionAI Cloud",
+    "Nodo": "GPU-02 (NVIDIA L40S)",
+    "Utilizacion_GPU_Pct": 44.0,
+    "Carga_Tensor_Pct": 42.3,
+    "Batch_Size": 16,
+    "Temp_GPU_C": 55.5,
+    "Uptime_Dias": 34,
+    "Latencia_ms": 58.0,
+    "Cola_Peticiones": 6
+  },
+  "auditoria_ols": {
+    "vif_inicial": {
+      "Utilizacion_GPU_Pct": 102.476,
+      "Carga_Tensor_Pct": 102.933,
+      "Batch_Size": 1.012,
+      "Temp_GPU_C": 1.875,
+      "Uptime_Dias": 1.015
+    },
+    "p_uptime_inicial": 0.9888,
+    "variables_eliminadas": [
+      "Carga_Tensor_Pct (VIF > 10, multicolinealidad con Utilizacion_GPU_Pct)",
+      "Uptime_Dias (p > 0.05, no significativa)"
+    ],
+    "vif_final": {
+      "Utilizacion_GPU_Pct": 1.86,
+      "Batch_Size": 1.002,
+      "Temp_GPU_C": 1.861
+    },
+    "r2": 0.9671,
+    "r2_ajustado": 0.9666,
+    "f_pvalue": 1.4973521373457352e-174,
+    "coeficientes": {
+      "Intercept": 63.4271,
+      "Utilizacion_GPU_Pct": 1.8652,
+      "Batch_Size": 0.7173,
+      "Temp_GPU_C": 1.1063
+    },
+    "prediccion_watts": 218.37,
+    "ic_95": [
+      216.82,
+      219.93
+    ],
+    "ip_95": [
+      201.99,
+      234.76
+    ]
+  },
+  "auditoria_logit": {
+    "p_uptime_inicial": 0.1127,
+    "variables_eliminadas": [
+      "Uptime_Dias (p > 0.05, no significativa)"
+    ],
+    "pseudo_r2_mcfadden": 0.5566,
+    "odds_ratios": {
+      "Latencia_ms": {
+        "beta": 0.0711,
+        "p_value": 2e-06,
+        "odds_ratio": 1.0736,
+        "ic95_low": 1.0425,
+        "ic95_high": 1.1057,
+        "cambio_pct_odds": 7.36
+      },
+      "Cola_Peticiones": {
+        "beta": 0.1593,
+        "p_value": 0.000472,
+        "odds_ratio": 1.1727,
+        "ic95_low": 1.0725,
+        "ic95_high": 1.2822,
+        "cambio_pct_odds": 17.27
+      },
+      "Temp_GPU_C": {
+        "beta": 0.1178,
+        "p_value": 0.00035,
+        "odds_ratio": 1.125,
+        "ic95_low": 1.0547,
+        "ic95_high": 1.2001,
+        "cambio_pct_odds": 12.5
+      }
+    },
+    "metricas_historicas": {
+      "umbral_tau": 0.35,
+      "roc_auc": 0.952,
+      "accuracy": 0.8875,
+      "precision": 0.7534,
+      "recall_sensibilidad": 0.8594,
+      "f1_score": 0.8029,
+      "matriz_confusion": {
+        "TN": 158,
+        "FP": 18,
+        "FN": 9,
+        "TP": 55
+      }
+    },
+    "probabilidad_colapso_pct": 0.11,
+    "alerta_activa": false
+  },
+  "reporte_ejecutivo": "⚡ *VOLTMIND OPC — BOLETÍN PREDICTIVO MLOPS*\nCliente: VisionAI Cloud • GPU-02 (NVIDIA L40S)\nEstado: ✅ OPERACIÓN ESTABLE\n\n📊 *Estimación de Carga Energética (OLS):*\n• Consumo proyectado: *218.4 Watts*\n• Intervalo Predicción 95%: [202.0, 234.8] W\n• Costo eléctrico proyectado (nodo): ~$25.16 USD/mes\n\n🎯 *Riesgo de Colapso API (Logit):*\n• Probabilidad de Timeout: *0.1%* (Umbral τ: 35%)\n• Telemetría crítica: Latencia 58.0 ms | Cola 6 req | Temp 55.5°C\n• Sensibilidad del riesgo: +17.3% odds por petición en cola (OR=1.17)\n\n✅ *Acción Recomendada:*\nMantener configuración actual en monitoreo pasivo; sin riesgo de SLA."
+}

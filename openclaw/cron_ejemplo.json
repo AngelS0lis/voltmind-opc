@@ -1,0 +1,8 @@
+{
+  "name": "voltmind-opc-monitoreo-pico",
+  "description": "Ejecuta el motor inferencial de VoltMind OPC automáticamente cada hora y envía el boletín predictivo al cliente suscriptor.",
+  "schedule": "0 * * * *",
+  "timezone": "America/Mexico_City",
+  "skill": "voltmind-opc-monitor",
+  "prompt": "Ejecuta el script `python src/motor_inferencial.py --channel telegram --json` desde el directorio del proyecto VoltMind OPC, verifica que el envío por Telegram sea exitoso y resume en 2 líneas si se activó alguna alerta crítica de timeout en GPU-02."
+}

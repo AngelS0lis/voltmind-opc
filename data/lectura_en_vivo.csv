@@ -1,0 +1,2 @@
+Timestamp,Cliente,Nodo,Utilizacion_GPU_Pct,Carga_Tensor_Pct,Batch_Size,Temp_GPU_C,Uptime_Dias,Latencia_ms,Cola_Peticiones
+2026-12-10 23:00:00,VisionAI Cloud,GPU-02 (NVIDIA L40S),86.5,84.1,48,81.2,34,118.4,24
